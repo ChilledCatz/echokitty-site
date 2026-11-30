@@ -31,7 +31,7 @@
 <style>
     .thumbnailGrid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+        grid-template-columns: repeat(6, minmax(100px, 1fr));
         margin-right: 24px;
     }
 
@@ -63,5 +63,12 @@
         border: solid 2px;
         overflow: hidden;
         text-overflow: ellipsis;
+        width: 75%;
+    }
+
+    @media only screen and (max-width: 60rem) {
+        .thumbnailGrid {
+            grid-template-columns: repeat(3, minmax(100px, 1fr));
+        }
     }
 </style>

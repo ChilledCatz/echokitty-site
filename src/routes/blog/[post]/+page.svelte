@@ -98,7 +98,6 @@
 
     .content {
         padding: 0 1rem;
-        line-height: 150%;
     }
 
     article {
@@ -115,11 +114,7 @@
         color: var(--pure-color);
     }
 
-    @media only screen and (max-width: 40rem) {
-        article {
-            width: 100%;
-        }
-
+    @media only screen and (max-width: 60rem) {
         .header-image {
             max-width: 100%;
             height: auto;

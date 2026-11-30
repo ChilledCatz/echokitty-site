@@ -11,10 +11,14 @@
         url('/fonts/IBMPlexSans.ttf');
 }
 
+@font-face {
+    font-family: 'Agave';
+    src: 
+        url('/fonts/Agave-Regular.ttf');
+}
+
 :root {
     --container-padding: 24px;
-    --sidebar-width: 5rem;
-    --sidebar-height: 5rem;
     --sidebar-padding: 0.5rem;
 
     --background-color: #101410;
@@ -28,13 +32,11 @@
 body {
     background-color: var(--background-color);
     margin: 0;
-    height: 100vh;
     overflow: auto;
     color: var(--text-color);
-    font-family: Selectric;
+    font-family: Agave;
     font-size: medium;
     font-weight: 400;
-    letter-spacing: -0.025rem;
     transition: all 1s;
 }
 
@@ -44,9 +46,8 @@ h1 {
 }
 
 h1.big {
-    font-size: 400%; 
+    font-size: 500%; 
     margin: -0.25rem; 
-    margin-bottom: 1rem;
 }
 
 p + p {
@@ -67,31 +68,12 @@ br {
 
 section.container {
     background-color: var(--container-color);
-    padding: 24px;
+    padding: 1.5em;
     box-shadow: 8px 8px var(--pure-color);
 }
 
-section.characterSheet {
-    width: 40%;
-}
-
-@media only screen and (max-width: 40rem) {
-    :root {
-        --container-padding: 12px;
-        --sidebar-width: 100vw;
-        --sidebar-height: 64px;
-        --sidebar-padding: 4px;
-    }
-
-    body {
-        padding-top: 12px;
-    }
-
-    section.container {
-        padding: 12px;
-    }
-
+/* @media only screen and (min-width: 60rem) {
     section.characterSheet {
-        width: calc(100% - (2 * var(--container-padding)));
+        width: 50%;
     }
-}
+} */

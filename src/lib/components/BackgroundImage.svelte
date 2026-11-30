@@ -23,7 +23,7 @@
         position: fixed;
         right: 0;
         top: 0;
-        width: unset;
+        width: auto;
         height: 100vh;
         z-index: -20;
         object-fit: cover;

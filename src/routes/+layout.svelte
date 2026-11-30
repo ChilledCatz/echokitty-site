@@ -10,26 +10,27 @@
 
 <!-- @todo: add reduced motion -->
 {#key data.currentRoute}
-    <div class="container" in:fly={{ duration: 300, delay: 150, y: 25 }} out:fade={{ duration: 150 }} >
+    <div 
+        class="wrapper" 
+        in:fly={{ duration: 300, delay: 150, y: 25 }} 
+        out:fade={{ duration: 150 }}
+    >
         {@render children()}
     </div>
 {/key}
 
 <style>
-    .container {
-        padding: var(--container-padding);
+    .wrapper {
+        width: 62.5vw;
+        margin: 32px auto 5rem;
         z-index: 0;
         transition: all 0.3s;
-        width: calc(100vw - var(--sidebar-width) - (2 * var(--sidebar-padding)) - (2 * var(--container-padding)));
-        margin-left: calc(var(--sidebar-width) + (2 * var(--sidebar-padding)));
         overflow-x: visible;
     }
 
-    @media only screen and (max-width: 40rem) {
-        .container {
-            margin-top: 64px;
-            margin-left: unset;
-            width: calc(100vw - calc(2 * var(--container-padding)));
+    @media only screen and (max-width: 60rem) {
+        .wrapper {
+            width: calc(100vw - 32px);
         }
     }
 
