@@ -63,14 +63,12 @@
             },
         ];
     
-    setTheme('blue');
+    // setTheme('blue');
 </script>
 
 <svelte:head>
     <title>echo</title>
 </svelte:head>
-
-<BackgroundImage src={images.coverImg} alt="pixel art of echo standing in a field of tall grass against a starry night sky. the north star seems to shine down over part of her snout" />
 
 <h1 class="big">echo</h1>
 <i>/ echo orion | she/her | 174cm /</i>

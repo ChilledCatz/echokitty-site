@@ -39,7 +39,7 @@
             },
         ];
 
-    setTheme('teal')
+    // setTheme('teal')
 </script>
 
 <svelte:head>

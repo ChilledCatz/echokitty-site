@@ -1,10 +1,11 @@
 <script lang="ts">
     import { clickOutside } from "./events/clickOutside";
     import { page } from "$app/state";
+  import { fly } from "svelte/transition";
 
     const links = [
         { href: "/home", title: "home", icon: '/images/svg/home.svg' },
-        { href: "/things", title: "stuff" },
+        // { href: "/things", title: "stuff" },
         { href: "/blog", title: "blog", icon: '/images/svg/article.svg' },
         { href: "/furries", title: "furries", icon: '/images/svg/paw.svg', children: [
             { href: "/furries/echo", title: "echo" },
@@ -13,12 +14,13 @@
     ]
 
     const isCurrent = (href: string) => page.url.pathname.includes(href);
-    const currentStyle = "text-decoration: underline dotted var(--text-color) 2px;"
+    const currentStyle = "background-color: var(--link-color);"
 
     let openDropdown: string|null = $state(null);
 </script>
 
 <div class="background-invert"></div>
+<div class="bar-invert"></div>
 <nav class="sidebar" style="grid-template-columns: repeat({links.length}, 1fr);">
     {#each links as link}
         {#if (!link.children)}
@@ -32,19 +34,20 @@
                 </a>
             </div>
         {:else}
-            <button
-                use:clickOutside
-                onoutsideclick={ () => {openDropdown = null} } 
-                class="link dropdown"
-                style={isCurrent(link.href) ? currentStyle : ""}
-                onclick={() => {
-                    if (openDropdown) {
-                        openDropdown = null;
-                    } else openDropdown = link.title;
-                }}
-                tabindex={0}
-            >
-                <span class="dropdown-text">{link.title}</span>
+            <div class="dropdown link">
+                <button
+                    use:clickOutside
+                    onoutsideclick={ () => {openDropdown = null} } 
+                    class="link"
+                    onclick={() => {
+                        if (openDropdown) {
+                            openDropdown = null;
+                        } else openDropdown = link.title;
+                    }}
+                    tabindex={0}
+                >
+                    <span class="dropdown-text">{link.title}</span>
+                </button>
                 {#if (openDropdown === link.title)}
                     <div class="dropdown-options">
                         {#each link.children as child}
@@ -58,31 +61,39 @@
                         {/each}
                     </div>
                 {/if}
-            </button>
+            </div>
         {/if}
     {/each}
 </nav>
 
 <style>
-    .background-invert {
+    .background-invert,
+    .bar-invert,
+    .sidebar {
         position: fixed;
-        top:0;
-        width: 100vw;
-        height: 4em;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 4rem;
+    }
+
+    .bar-invert {
+        z-index: 98;
+        backdrop-filter: invert();
+    }
+
+    .background-invert {
         filter: invert();
         background-color: var(--background-color);
         z-index: -99;
     }
 
     .sidebar {
-        position: fixed; 
-        top: 0;
-        width: 100vw;
-        height: 4em;
         display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: 1fr;
         z-index: 99;
-        background: linear-gradient(var(--background-color), transparent);
-        backdrop-filter: invert();
+        background: linear-gradient(transparent, var(--background-color));
     }
 
     a, .dropdown-text {
@@ -112,17 +123,18 @@
         position: absolute;
         display: grid;
         justify-content: center;
-        align-items: center;
         padding: 0.5rem 0;
         gap: 0.5rem;
-        top: 4rem;
+        bottom: 4rem;
         left: 0;
         right: 0;
 
         .dropdown-option {
-            background-color: var(--background-color);
+            background-color: transparent;
             display: block;
             padding: 0.25rem 1rem;
+            backdrop-filter: invert();
+            color: var(--background-color);
         }
     }
 </style>

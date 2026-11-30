@@ -18,29 +18,31 @@
     <title>home</title>
 </svelte:head>
 
-<TypedTitle texts={[":3", "^w^", ":3c", "hey!", "awawa", "mrrp"]} />
-<div class="introduction">
-    <FurryPortrait />
-    <p>
-        i'm kat / chilledcatz / catz! if the site url wasn't clear enough, i'm tramsgener (she/her) :3
-    </p>
-    <p>
-        i'm in my early twenties. i love making things, going bouldering and yapping about music i like. hope to add some thoughts about albums here soon!    
-    </p>
-    <p>
-        i make pixel art, write, play the guitar... i like to call myself a maker of things rather than put myself into one specific category.
-        i also just. don't tend to stick around with anything i do pick up, besides some exceptions. i still love whatever i do though :3
-    </p>
-    <p>
-        also click my links if you want or not :)
-    </p>
-    <div class="socials">
-        <button class="socials-button" onclick={() => {window.open('https://bsky.app/profile/oestrogeen.gratis', '_blank')}}>
-            <img src="/images/svg/bluesky.svg" alt="bluesky logo" />
-        </button>
-        <button class="socials-button" onclick={() => {window.open('/rss.xml', '_blank')}}>
-            <img src="/images/svg/rss.svg" alt="rss logo" />
-        </button>
+<div class="home">
+    <TypedTitle texts={[":3", "^w^", ":3c", "hey!", "awawa", "mrrp"]} />
+    <div class="introduction">
+        <FurryPortrait />
+        <p>
+            i'm kat / chilledcatz / catz! if the site url wasn't clear enough, i'm tramsgener (she/her) :3
+        </p>
+        <p>
+            i'm in my early twenties. i love making things, going bouldering and yapping about music i like. hope to add some thoughts about albums here soon!    
+        </p>
+        <p>
+            i make pixel art, write, play the guitar... i like to call myself a maker of things rather than put myself into one specific category.
+            i also just. don't tend to stick around with anything i do pick up, besides some exceptions. i still love whatever i do though :3
+        </p>
+        <p>
+            also click my links if you want or not :)
+        </p>
+        <div class="socials">
+            <button class="socials-button" onclick={() => {window.open('https://bsky.app/profile/oestrogeen.gratis', '_blank')}}>
+                <img src="/images/svg/bluesky.svg" alt="bluesky logo" />
+            </button>
+            <button class="socials-button" onclick={() => {window.open('/rss.xml', '_blank')}}>
+                <img src="/images/svg/rss.svg" alt="rss logo" />
+            </button>
+        </div>
     </div>
 </div>
 
@@ -74,6 +76,17 @@
         .socials-button:hover {
             background-color: var(--header-color);
             cursor: pointer;
+        }
+    }
+
+    .home {
+        padding-top: 2rem;
+    }
+
+    @media only screen and (max-width: 60rem) {
+        .home {
+            width: calc(100vw - 120px);
+            margin: 0 32px;
         }
     }
 </style>

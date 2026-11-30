@@ -19,8 +19,6 @@
 
 :root {
     --container-padding: 24px;
-    --sidebar-width: 0rem;
-    --sidebar-height: 0rem;
     --sidebar-padding: 0.5rem;
 
     --background-color: #101410;
@@ -34,7 +32,6 @@
 body {
     background-color: var(--background-color);
     margin: 0;
-    height: 100vh;
     overflow: auto;
     color: var(--text-color);
     font-family: Agave;
@@ -75,12 +72,8 @@ section.container {
     box-shadow: 8px 8px var(--pure-color);
 }
 
-section.characterSheet {
-    width: 50%;
-}
-
-@media only screen and (max-width: 60rem) {
+/* @media only screen and (min-width: 60rem) {
     section.characterSheet {
-        width: calc(100% - 3em);
+        width: 50%;
     }
-}
+} */

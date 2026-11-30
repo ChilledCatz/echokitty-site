@@ -14,7 +14,7 @@
 
 <div class="title">
     <h1 class="big">blog</h1>
-    <p>now available as an <Link href="/rss.xml">rss feed</Link>!</p>
+    <p>u want my <Link href="/rss.xml">rss feed</Link> so bad</p>
 </div>
 <section class="container">
     <section style="width: 100%;">
@@ -38,5 +38,11 @@
 
     p {
         font-style: italic;
+    }
+
+    @media only screen and (max-width: 60rem) {
+        .title {
+            flex-direction: column;
+        }
     }
 </style>
