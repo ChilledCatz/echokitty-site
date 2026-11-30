@@ -40,7 +40,7 @@
     }
 
     .big {
-        font-size: 5rem;
+        font-size: 4rem;
     }
 
     @keyframes blink {

@@ -63,7 +63,6 @@
         border: solid 2px;
         overflow: hidden;
         text-overflow: ellipsis;
-        width: 75%;
     }
 
     @media only screen and (max-width: 60rem) {
