@@ -1,55 +1,43 @@
 <script lang="ts">
+    import { onNavigate } from "$app/navigation";
     import Sidebar from "$lib/components/Sidebar.svelte";
     import { fade, fly } from "svelte/transition";
     import type { LayoutProps } from "./$types";
+  import { onMount } from "svelte";
 
     let { children, data }: LayoutProps = $props();
+
+    let transition = $state('');
+    let mounted = $state(false);
+
+    onNavigate((nav) => {
+        if (!nav.to?.url.pathname.includes('furries')) {
+            transition = nav.to?.url.pathname || '';
+        }
+    })
+
+    onMount(() => mounted = true);
 </script>
 
 <Sidebar />
 
 <!-- @todo: add reduced motion -->
-{#key data.currentRoute}
-    <div 
-        class="wrapper" 
-        in:fly={{ duration: 300, delay: 150, y: 25 }} 
-        out:fade={{ duration: 150 }}
-    >
-        {@render children()}
-    </div>
-{/key}
+{#if mounted}
+    {#key transition}
+        <div 
+            class="wrapper" 
+            in:fly|global={{ duration: 300, delay: 150, y: 25 }} 
+            out:fade|global={{ duration: 150 }}
+        >
+            {@render children()}
+        </div>
+    {/key}
+{/if}
 
 <style>
     .wrapper {
-        width: 62.5vw;
-        margin: 32px auto 5rem;
         z-index: 0;
         transition: all 0.3s;
         overflow-x: visible;
-    }
-
-    @media only screen and (max-width: 60rem) {
-        .wrapper {
-            width: calc(100vw - 32px);
-        }
-    }
-
-    @keyframes imageEnter {
-        from {
-            opacity: 0%;
-        }
-        to {
-            opacity: 100%;
-        }
-    }
-
-    @keyframes imageLeave {
-        from {
-            opacity: 100%;
-        }
-
-        to {
-            opacity: 0%;
-        }
     }
 </style>

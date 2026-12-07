@@ -71,9 +71,3 @@ section.container {
     padding: 1.5em;
     box-shadow: 8px 8px var(--pure-color);
 }
-
-/* @media only screen and (min-width: 60rem) {
-    section.characterSheet {
-        width: 50%;
-    }
-} */

@@ -21,8 +21,7 @@
 <style>
     .backgroundImage {
         position: fixed;
-        right: 0;
-        top: 0;
+        inset: 0;
         width: auto;
         height: 100vh;
         z-index: -20;

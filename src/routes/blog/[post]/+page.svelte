@@ -98,6 +98,7 @@
 
     .content {
         padding: 0 1rem;
+        text-wrap: pretty;
     }
 
     article {

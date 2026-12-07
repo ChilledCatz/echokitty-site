@@ -25,7 +25,7 @@
     })
 </script>
 
-<div style="display: flex; align-items: baseline; height: 6rem;">
+<div style="display: flex; align-items: baseline;">
 	{#if (isVisible)}
 		<h1 in:typewriter={{ speed: 0.75 }} out:randomDelete class="big typed-text">{currentText}</h1>
 	{/if}
@@ -40,15 +40,18 @@
     }
 
     .big {
-        font-size: 4rem;
+        font-size: 5rem;
     }
 
     @keyframes blink {
-        0%, 50% {
-            opacity: 100%;
-        }
-        51%, 100% {
-            opacity: 0%;
-        }
+        0%, 50% { opacity: 0% }
+        51%, 100% { opacity: 100% }
     }
+
+	@media only screen and (max-width: 60rem) {
+		.big {
+			margin-top: 1rem;
+			font-size: 4rem;
+		}
+	}
 </style>
