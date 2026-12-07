@@ -16,24 +16,16 @@
     <h1 class="big">blog</h1>
     <p>u want my <Link href="/rss.xml">rss feed</Link> so bad</p>
 </div>
-<section class="container">
-    <section style="width: 100%;">
-        {#each data.posts as post}
-            <Post post={post} />
-        {/each}
-    </section>
-</section>
+
+{#each data.posts as post}
+    <Post post={post} />
+{/each}
 
 <style>
     .title {
         display: flex;
         justify-content: space-between;
         align-items: baseline;
-    }
-
-    .container {
-        display: flex;
-        flex-wrap: wrap;
     }
 
     p {

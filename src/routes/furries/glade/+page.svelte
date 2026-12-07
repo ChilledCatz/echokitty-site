@@ -4,6 +4,9 @@
 	import BackgroundImage from '$lib/components/BackgroundImage.svelte';
     import Gallery from '$lib/components/Gallery.svelte';
 	import Link from '$lib/components/Link.svelte';
+    import Terminal from '$lib/components/Terminal.svelte';
+    import { fly } from 'svelte/transition';
+  import { onMount } from 'svelte';
 
     const items: { src: any; thumbnail: any; alt: string; description: { text: string, artist: string, href: string } }[] =
         [
@@ -39,7 +42,9 @@
             },
         ];
 
-    // setTheme('teal')
+    let loaded = $state(false);
+
+    onMount(() => loaded = true);
 </script>
 
 <svelte:head>
@@ -48,14 +53,24 @@
 
 <h1 class="big">glade</h1>
 <i>/ glade | it/she | 215cm /</i>
-<section class="container characterSheet">
-    <p style="margin-top: 0rem;">
-      glade's a friend of echo. it's more loud and out there than her and likes to tease her for being a bit too much of a shut-in at times.
-      it likes playing bass and baking, somehow knows too much about thrifting clothes and should not be trusted with treats or snacks :3
-    </p>
-    <p>
-      i got glade as an adopt from <Link href="https://pinxsite.carrd.co/" target="_blank">necapinx!</Link> 
-      so far this is all of the art i have to show for her... i'd love to get some more commissioned though ^^  
-    </p>
-    <Gallery items={items} />
-</section>
+<p>
+  glade's a friend of echo. it's more loud and out there than her and likes to tease her for being a bit too much of a shut-in at times.
+  it likes playing bass and baking, somehow knows too much about thrifting clothes and should not be trusted with treats or snacks :3
+</p>
+<p>
+  i got glade as an adopt from <Link href="https://pinxsite.carrd.co/" target="_blank">necapinx!</Link> 
+  so far this is all of the art i have to show for her... i'd love to get some more commissioned though ^^  
+</p>
+
+<Terminal typeSpeed={1.25} directory="~/critters/glade" command="find . -iname '*.png' -exec icat {'{'}{'}'}" />
+{#if loaded}
+    <section class="gallery">
+        <Gallery items={items} animationDelay={4000} />
+    </section>
+{/if}
+
+<style>
+    .gallery {
+        padding-top: 1rem;
+    }
+</style>

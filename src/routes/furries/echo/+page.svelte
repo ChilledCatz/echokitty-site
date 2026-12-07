@@ -1,8 +1,11 @@
 <script lang="ts">
     import { setTheme } from "$lib/state.svelte";
     import Gallery from "$lib/components/Gallery.svelte";
+
     import * as images from "$lib/assets/echo/index";
 	import BackgroundImage from "$lib/components/BackgroundImage.svelte";
+    import Terminal from "$lib/components/Terminal.svelte";
+    import { onMount } from "svelte";
 
     const items: { src: any; thumbnail: any; alt: string; description: any }[] =
         [
@@ -62,8 +65,8 @@
                 }
             },
         ];
-    
-    // setTheme('blue');
+    let loaded = $state(false);
+    onMount(() => loaded = true);
 </script>
 
 <svelte:head>
@@ -72,19 +75,27 @@
 
 <h1 class="big">echo</h1>
 <i>/ echo orion | she/her | 174cm /</i>
-<section class="container characterSheet">
-    <p style="margin-top: 0rem;">
-        echo is my fursona! she's a quiet nebelung cat with nebulae for eyes, 
-        which change depending on her mood. she loves ambient music, her guitar 
-        and tranquil moments with a cup of tea or coffee. although, if she has the
-        energy for it, she's willing to be more outgoing ^^
-    </p>
-    <p>
-        though i provide reference images on this page, feel free to have your
-        own take on her. i love seeing artists have a different spin on her
-        character, as long as she's still recognizable and still a trans woman
-        :3
-    </p>
-    <hr />
-    <Gallery {items} />
-</section>
+<p>
+    echo is my fursona! she's a quiet nebelung cat with nebulae for eyes, 
+    which change depending on her mood. she loves ambient music, her guitar 
+    and tranquil moments with a cup of tea or coffee. although, if she has the
+    energy for it, she's willing to be more outgoing ^^
+</p>
+<p>
+    though i provide reference images on this page, feel free to have your
+    own take on her. i love seeing artists have a different spin on her
+    character, as long as she's still recognizable and still a trans woman
+    :3
+</p>
+<Terminal typeSpeed={1.25} directory="~/critters/echo" command="find . -iname '*.png' -exec icat {'{'}{'}'}" />
+{#if loaded}
+    <section class="gallery">
+        <Gallery items={items} animationDelay={4000} />
+    </section>
+{/if}
+
+<style>
+    .gallery {
+        padding-top: 1rem;
+    }
+</style>

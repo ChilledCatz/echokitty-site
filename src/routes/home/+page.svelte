@@ -46,7 +46,6 @@
     </div>
 </div>
 
-<!-- would be cool to have the introduction transition in first, and then load the other divs in one by one left to right -->
 <style>
     .introduction {
         position: relative;
@@ -80,13 +79,15 @@
     }
 
     .home {
+        width: 62.5vw;
+        margin: 32px auto 5rem;
         padding-top: 2rem;
     }
 
     @media only screen and (max-width: 60rem) {
         .home {
-            width: calc(100vw - 120px);
-            margin: 0 32px;
+            width: calc(100vw - 128px);
+            margin: 32px 64px 0;
         }
     }
 </style>

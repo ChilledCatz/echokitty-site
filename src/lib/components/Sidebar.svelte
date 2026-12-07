@@ -51,11 +51,7 @@
                 {#if (openDropdown === link.title)}
                     <div class="dropdown-options">
                         {#each link.children as child}
-                            <a 
-                                class="dropdown-option" 
-                                href={child.href}
-                                style={isCurrent(child.href) ? currentStyle : ""}
-                            >
+                            <a class="dropdown-option" href={child.href}>
                                 {child.title}
                             </a>
                         {/each}
