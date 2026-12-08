@@ -3,7 +3,6 @@
     import Sidebar from "$lib/components/Sidebar.svelte";
     import { fade, fly } from "svelte/transition";
     import type { LayoutProps } from "./$types";
-  import { onMount } from "svelte";
 
     let { children, data }: LayoutProps = $props();
 
@@ -15,6 +14,11 @@
         }
     })
 </script>
+
+<svelte:head>
+    <title>home</title>
+    <meta property="og:description" content="my personal website with a buncha gay stuff | ΘΔ⚧︎">
+</svelte:head>
 
 <Sidebar />
 

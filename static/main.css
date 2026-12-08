@@ -1,17 +1,4 @@
 @font-face {
-    font-family: 'Selectric';
-    src: 
-        url('/fonts/Selectric.ttf') format('truetype'),
-        url('/fonts/SLC_.woff') format('woff'),
-    }
-    
-@font-face {
-    font-family: 'IBM Plex Sans';
-    src: 
-        url('/fonts/IBMPlexSans.ttf');
-}
-
-@font-face {
     font-family: 'Agave';
     src: 
         url('/fonts/Agave-Regular.ttf');

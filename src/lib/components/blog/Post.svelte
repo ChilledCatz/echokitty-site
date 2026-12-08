@@ -118,6 +118,10 @@
     }
     
     @media only screen and (max-width: 28rem) {
+        .post-wrapper .post-image .link-arrow {
+            display: none;
+        }
+
         .post-wrapper:nth-child(even) {
             .post-image {
                 margin: -32px 0 -32px -128px;

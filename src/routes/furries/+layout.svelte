@@ -3,7 +3,7 @@
     import { onNavigate } from "$app/navigation";
     import { prefersReducedMotion } from "svelte/motion";
     import { page } from "$app/state";
-    import { fade, slide } from "svelte/transition";
+    import { fade } from "svelte/transition";
 
     let { children }: LayoutProps = $props();
 
