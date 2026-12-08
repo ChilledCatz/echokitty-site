@@ -14,7 +14,7 @@
     ]
 
     const isCurrent = (href: string) => page.url.pathname.includes(href);
-    const currentStyle = "background-color: var(--link-color);"
+    const currentStyle = "background-color: var(--pure-color);"
 
     let openDropdown: string|null = $state(null);
 </script>
@@ -46,7 +46,7 @@
                     }}
                     tabindex={0}
                 >
-                    <span class="dropdown-text">{link.title}</span>
+                    <span class="dropdown-text" style={isCurrent(link.href) ? currentStyle : ""}>{link.title}</span>
                 </button>
                 {#if (openDropdown === link.title)}
                     <div class="dropdown-options">
@@ -70,7 +70,7 @@
         bottom: 0;
         left: 0;
         right: 0;
-        height: 4rem;
+        height: 48px;
     }
 
     .bar-invert {
@@ -89,7 +89,7 @@
         grid-auto-flow: column;
         grid-auto-columns: 1fr;
         z-index: 99;
-        background: linear-gradient(transparent, var(--background-color));
+        background: linear-gradient(transparent, var(--container-color));
     }
 
     a, .dropdown-text {
@@ -121,7 +121,7 @@
         justify-content: center;
         padding: 0.5rem 0;
         gap: 0.5rem;
-        bottom: 4rem;
+        bottom: 48px;
         left: 0;
         right: 0;
 
@@ -129,8 +129,7 @@
             background-color: transparent;
             display: block;
             padding: 0.25rem 1rem;
-            backdrop-filter: invert();
-            color: var(--background-color);
+            background-color: var(--container-color);
         }
     }
 </style>

@@ -17,9 +17,11 @@
     <p>u want my <Link href="/rss.xml">rss feed</Link> so bad</p>
 </div>
 
-{#each data.posts as post}
-    <Post post={post} />
-{/each}
+<section class="posts">
+    {#each data.posts as post}
+        <Post post={post} />
+    {/each}
+</section>
 
 <style>
     .title {
@@ -35,6 +37,12 @@
     @media only screen and (max-width: 60rem) {
         .title {
             flex-direction: column;
+        }
+    }
+
+    @media only screen and (max-width: 28rem) {
+        .posts {
+            overflow-x: hidden;
         }
     }
 </style>

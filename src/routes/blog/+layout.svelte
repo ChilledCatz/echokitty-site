@@ -13,7 +13,7 @@
         width: 62.5vw;
         margin: 32px auto 5rem;
     }
-
+    
     @media only screen and (max-width: 60rem) {
         .blog-wrapper {
             width: calc(100vw - 32px);
