@@ -8,31 +8,26 @@
     let { children, data }: LayoutProps = $props();
 
     let transition = $state('');
-    let mounted = $state(false);
 
     onNavigate((nav) => {
         if (!nav.to?.url.pathname.includes('furries')) {
             transition = nav.to?.url.pathname || '';
         }
     })
-
-    onMount(() => mounted = true);
 </script>
 
 <Sidebar />
 
 <!-- @todo: add reduced motion -->
-{#if mounted}
-    {#key transition}
-        <div 
-            class="wrapper" 
-            in:fly|global={{ duration: 300, delay: 150, y: 25 }} 
-            out:fade|global={{ duration: 150 }}
-        >
-            {@render children()}
-        </div>
-    {/key}
-{/if}
+{#key transition}
+    <div 
+        class="wrapper" 
+        in:fly|global={{ duration: 300, delay: 150, y: 25 }} 
+        out:fade|global={{ duration: 150 }}
+    >
+        {@render children()}
+    </div>
+{/key}
 
 <style>
     .wrapper {
